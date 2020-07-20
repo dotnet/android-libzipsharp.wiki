@@ -4,12 +4,12 @@
 2. Make sure the master build is green. https://devdiv.visualstudio.com/DevDiv/_build/latest?definitionId=11678&branchName=master
 3. Create a `tag` for the release
 
-`
+```shell
 git checkout master
 git pull origin master
 git tag x.x.x
 git push --tags
-`
+```
 
 4. Wait for the tag Pipeline to build. Make sure its green.
 5. Goto the Pipelines [Page](https://devdiv.visualstudio.com/DevDiv/_build?definitionId=11678&_a=summary) for LibZipSharp and note the build number for the tag. It should be in the form YYYYMMDD.XX
