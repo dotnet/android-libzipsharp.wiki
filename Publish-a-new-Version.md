@@ -5,8 +5,8 @@
 3. Create a `tag` for the release
 
 ```shell
-git checkout master
-git pull origin master
+git checkout main
+git pull origin main
 git tag x.x.x
 git push --tags
 ```
