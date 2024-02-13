@@ -1,7 +1,7 @@
 # How to Publish a new version. 
 
 1. Bump the `_LibZipSharpNugetVersion` MSbuild property in LibZipSharp.props to the next version. This can be done in the PR if the plan is to release that PR directly. Or submit a separate PR with the version bump if multiple commits are going to be published.
-2. Make sure the master build is green. https://devdiv.visualstudio.com/DevDiv/_build/latest?definitionId=11678&branchName=master
+2. Make sure the main build is green. https://devdiv.visualstudio.com/DevDiv/_build/latest?definitionId=11678&branchName=main
 3. Create a `tag` for the release
 
 ```shell
