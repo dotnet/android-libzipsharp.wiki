@@ -12,11 +12,13 @@ git push --tags
 ```
 
 4. Wait for the tag Pipeline to build. Make sure its green.
-5. Goto the Pipelines [Page](https://devdiv.visualstudio.com/DevDiv/_build?definitionId=11678&_a=summary) for LibZipSharp and note the build number for the tag. It should be in the form YYYYMMDD.XX
-6. Goto the Releases [Page](https://devdiv.visualstudio.com/DevDiv/_release?_a=releases&view=mine&definitionId=1877) and click the "Create release" button. 
-7. Select the version to release. By default it will select the latest successful build. This will usually be the tag you just created. 
-8. Fill in the Comment. Usually just "Version X.X.XX" then click "Create"
-9. Click on the newly created release. 
-10. Hover over the "NuGet Publish" Stage and click the "Deploy" button. 
-11. "Deployments" need to be approved. A new "Approve" button should appear where the "Deploy" button was. Click it. 
+5. Goto the Build [Pipeline](https://devdiv.visualstudio.com/DevDiv/_build?definitionId=11678&_a=summary) for LibZipSharp and note the build number for the tag. It should be in the form YYYYMMDD.XX
+6. Goto the Release [Pipeline](https://devdiv.visualstudio.com/DevDiv/_build?definitionId=25323) and click the "Run pipeline" button. 
+7. Select the version to release. By default it will select the latest successful build. This will usually be the tag you just created.
+8. Be sure to double check that you have the correct build by navigating to "Advanced options" -> "Resources" -> "xamarin_LibZipSharp" and selecting the version you want to release. You can filter this to tagged builds only by typing "tag" in the search bar:
+<img width="473" alt="Screenshot 2025-02-20 at 10 47 21 AM" src="https://github.com/user-attachments/assets/6f428604-5f0c-439d-9ce8-d3d6e778bfa6" />
+
+9. Click "Run", which should open your newly created release pipeline instance. 
+10. The "Push to NuGet.org" job will pause and wait for manual approval until someone presses the "Resume" button. This manual approval gate has a two hour timeout, and the "Retry Stage" button can be used after a timeout or rejection to begin a new push approval flow.
+11. Double check to make sure you have selected the right build to release, and click the "Resume" button.
 12. That should be all. The new Version should end up on NuGet.org in a few hours.
